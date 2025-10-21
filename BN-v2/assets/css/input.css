@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Protest+Riot&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-sans: 'Open Sans', sans-serif;
+    --font-protest: 'Protest Riot', sans-serif;
+    --font-arial: 'Arial', sans-serif;
+    --font-arial-narrow: 'Arial Narrow', sans-serif;
+    --color-teal: #013D7F;
+    --color-offWhite: #F0F4F7;
+}
+
+.container {
+    @apply mx-auto max-w-[75.2rem] px-10 md:px-4;
+}
+
+a,
+button {
+    @apply cursor-pointer
+}
+
+.button1 {
+    @apply block font-sans font-extrabold text-3xl md:text-[2.625rem] py-6 rounded-[10rem] text-white leading-none w-full
+}
+
+.cth {
+    @apply relative after:h-0.5 after:w-full after:bg-[#E90505] after:absolute after:top-1/2 after:left-0 after:-rotate-[20deg] mr-2
+}
+
+.button1 {
+    background: linear-gradient(180deg, #FFD324 0%, #FF8C00 100%);
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    @apply appearance-none m-0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.reviewSlider.swiper-horizontal>.swiper-pagination-bullets.swiper-pagination-bullets-dynamic,
+.swiper-pagination-horizontal.swiper-pagination-bullets.swiper-pagination-bullets-dynamic {
+    transform: translateX(0);
+    top: 50%;
+    bottom: auto;
+}
+
+.reviewSlider .swiper-pagination-bullet-active {
+    background: #003A79;
+}
+
+.reviewSlider .swiper-pagination-bullet {
+    width: .75rem;
+    height: .75rem;
+}
+
+/* step */
+
+.step {
+    @apply flex items-start gap-16 pt-20 relative after:w-1.25 after:h-full after:bg-teal after:absolute after:-top-full after:translate-y-1/2 after:left-1/2 after:-translate-x-1/2 after:z-0 after:opacity-10
+}
+
+
+.step.active {
+    @apply after:opacity-100
+}
+
+.step:first-child {
+    @apply pt-0 after:hidden
+}
+
+.step:nth-child(odd) {
+    @apply justify-end
+}
+
+.step_duration {
+    @apply flex items-center gap-7 font-sans font-bold text-3xl md:text-[2.5rem] leading-none text-nowrap
+}
+
+.step_check {
+    @apply w-12 md:w-18 h-12 md:h-18 rounded-full shrink-0 bg-[#D2DBE3] flex items-center justify-center relative z-1
+}
+
+.step_check img {
+    @apply w-6 md:w-9
+}
+
+.step_check img {
+    @apply hidden
+}
+
+.step_text {
+    @apply w-87.5 shrink-0 relative opacity-10
+}
+
+.step.active .step_check {
+    @apply bg-teal
+}
+
+.step.active .step_check img {
+    @apply block
+}
+
+
+
+.step:nth-child(even) .step_text::after {
+    content: "";
+    width: 1.75rem;
+    height: 1.18rem;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: #003A79;
+    position: absolute;
+    right: -1.3rem;
+    top: 1.5rem;
+    transform: rotate(90deg);
+}
+
+.step:nth-child(odd) .step_text::after {
+    content: "";
+    width: 1.75rem;
+    height: 1.18rem;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: #003A79;
+    position: absolute;
+    left: -1.3rem;
+    top: 1.5rem;
+    transform: rotate(-90deg);
+}
+
+.step.active .step_check,
+.step.active .step_text {
+    @apply opacity-100
+}
+
+@media (max-width:767.8px) {
+    .step {
+        @apply flex-col after:hidden justify-center items-center gap-8
+    }
+
+    .step_check {
+        @apply order-0
+    }
+
+    .step_duration {
+        @apply order-1
+    }
+
+    .step_text {
+        @apply order-2
+    }
+
+    .step_text::after {
+        @apply !left-1/2 !-top-4 !right-0 !rotate-0 -translate-x-1/2;
+        transform: rotate(0) !important;
+    }
+}
